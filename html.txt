@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Kumail</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ff6a88, #ff99ac);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+    }
+    #countdown {
+      font-size: 90px;
+      font-weight: bold;
+      animation: pulse 1s infinite;
+    }
+    #message {
+      display: none;
+      font-size: 64px;
+      font-weight: bold;
+      text-shadow: 0 0 20px rgba(255,255,255,0.8);
+      animation: pop 1s ease-in-out infinite alternate;
+    }
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: gold;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      from { transform: translateY(-100px) rotate(0deg); }
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="countdown">3</div>
+  <div id="message">🎉 Happy Birthday Kumail 🎂</div>
+
+  <audio id="song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" loop></audio>
+
+  <script>
+    // confetti
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.animationDelay = Math.random() * 5 + 's';
+      c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      document.body.appendChild(c);
+    }
+
+    let count = 3;
+    const countdownEl = document.getElementById('countdown');
+    const messageEl = document.getElementById('message');
+    const song = document.getElementById('song');
+
+    const timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownEl.textContent = count;
+      } else {
+        clearInterval(timer);
+        countdownEl.style.display = 'none';
+        messageEl.style.display = 'block';
+        song.play();
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
+
